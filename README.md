@@ -10,12 +10,29 @@ Realizar reconhecimento de rede e testes de autenticação por força bruta (FTP
 
 ## Etapas realizadas
 
-### 1. Reconhecimento com Nmap e força bruta via FTP
-Varredura de portas com Nmap (detecção das portas 21 e 22 abertas) seguida do ataque de força bruta via FTP com Medusa:
+### 1. Reconhecimento com Nmap
+A varredura identificou os serviços FTP na porta 21 e SSH na porta 22 no alvo `192.168.0.9`:
 
-Credencial válida encontrada: **msfadmin / msfadmin**
+![Reconhecimento com Nmap](images/1000859655.jpg)
 
-![Medusa SSH](images/1000859659.jpg)
+### 2. Ataque de força bruta via FTP
+O Medusa realizou a tentativa de autenticação FTP usando o usuário `msfadmin` e encontrou a credencial válida:
+
+- Usuário: `msfadmin`
+- Senha: `msfadmin`
+
+### 3. Ataque de força bruta via SMB
+O Medusa testou combinações de usuários e senhas no SMB. A credencial `msfadmin/msfadmin` foi identificada como válida:
+
+![Ataque Medusa no SMB](images/1000859657.jpg)
+
+### 4. Ataque de força bruta via SSH
+O Medusa confirmou a credencial válida no serviço SSH:
+
+- Usuário: `msfadmin`
+- Senha: `msfadmin`
+
+![Ataque Medusa no SSH](images/1000859659.jpg)
 
 ## Conclusão
 O laboratório demonstrou com sucesso o fluxo completo de um teste de força bruta: reconhecimento de serviços ativos com Nmap, seguido da tentativa de autenticação em três protocolos distintos (FTP, SMB e SSH) usando Medusa. Em todos os casos, a credencial fraca **msfadmin/msfadmin** foi identificada, reforçando a importância de políticas de senha robustas e desativação de contas padrão em ambientes de produção.
